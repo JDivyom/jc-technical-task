@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ProductCard } from "@/components/product-card";
+import React from "react";
 
 describe("ProductCard", () => {
   it("renders name, description, and image alt text", () => {

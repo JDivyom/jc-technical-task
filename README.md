@@ -1,12 +1,12 @@
 # Moneybox Product Catalog
 
-A Next.js + TypeScript implementation of the technical task: a single page that groups Moneybox products by category, with content managed from a single data source and exposed via API for reuse by other platforms.
+A Next.js + TypeScript implementation of the technical task: a single page that shows products grouped by category, with a business-friendly admin editor and API access for other platforms.
 
 ## Tech Stack
 
 - Next.js (App Router)
 - React + TypeScript
-- CSS (custom responsive styling)
+- Tailwind CSS
 - Vitest + Testing Library
 
 ## Run Locally
@@ -24,6 +24,7 @@ npm run dev
 ```
 
 3. Open [http://localhost:3000](http://localhost:3000)
+4. Open [http://localhost:3000/admin](http://localhost:3000/admin) to update categories/products without code
 
 ## Tests
 
@@ -33,26 +34,28 @@ Run unit/component tests:
 npm test
 ```
 
-## Content Management (Business User Updates)
+## Business User Updates (No Developer Input)
 
-All catalog content is managed in one file:
+A business user can manage content from:
 
-- `data/catalog.json`
+- `/admin`
 
-A business user can update:
+The admin page supports:
 
-- categories
-- products inside each category
-- product names/descriptions
-- product image paths
+- editing category title/description
+- adding categories
+- adding products
+- editing product name/description/image path
+- saving changes to `data/catalog.json`
 
-No React component changes are required when adding a new category or product.
+No component code changes are needed to add a category or product.
 
 ## API Access for Other Platforms
 
 Catalog data is available at:
 
 - `GET /api/catalog`
+- `PUT /api/catalog` (used by `/admin` to save updates)
 
 This allows mobile apps or other clients to consume the same product/category content as the web page.
 
@@ -66,8 +69,11 @@ This allows mobile apps or other clients to consume the same product/category co
 ## Project Structure
 
 - `app/page.tsx`: product catalog page
-- `app/api/catalog/route.ts`: API endpoint for catalog data
+- `app/admin/page.tsx`: business editor page
+- `app/api/catalog/route.ts`: read/write API endpoint for catalog data
 - `data/catalog.json`: source-of-truth content
+- `components/admin-catalog-editor.tsx`: admin editor UI
+- `components/catalog-explorer.tsx`: wireframe-style explorer UI
 - `components/`: reusable UI blocks
 - `types/`: typed catalog contracts
 

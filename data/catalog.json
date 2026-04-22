@@ -19,6 +19,12 @@
           "image": "/assets/open_access_cash_isa.svg"
         },
         {
+          "id": "cash-isa",
+          "name": "Cash ISA",
+          "description": "A cash savings option with ISA tax benefits.",
+          "image": "/assets/cash_isa.svg"
+        },
+        {
           "id": "notice-account-32",
           "name": "32 Day Notice Account",
           "description": "Higher rates when you can plan withdrawals ahead.",
@@ -73,15 +79,8 @@
           "name": "Personal Pension",
           "description": "A pension account designed for long-term retirement planning.",
           "image": "/assets/personal_pension.svg"
-        },
-        {
-          "id": "cash-isa",
-          "name": "Cash ISA",
-          "description": "A cash savings option with ISA tax benefits.",
-          "image": "/assets/cash_isa.svg"
         }
       ]
     }
   ]
 }
-

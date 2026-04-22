@@ -1,25 +1,19 @@
-import { CategorySection } from "@/components/category-section";
+import { CatalogExplorer } from "@/components/catalog-explorer";
 import { getCatalog } from "@/lib/catalog";
 
-export default function HomePage() {
-  const catalog = getCatalog();
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const catalog = await getCatalog();
 
   return (
-    <main className="page-shell">
-      <header className="hero">
-        <p className="hero__eyebrow">Moneybox Product Hub</p>
-        <h1>Explore products by category</h1>
-        <p>
-          Compare product types in one place and quickly find an option that suits your
-          goals.
-        </p>
-        <p className="hero__meta">Catalog last updated: {catalog.lastUpdated}</p>
+    <main className="mx-auto my-3 h-[calc(100vh-1.5rem)] w-[min(1280px,94vw)] overflow-y-scroll [scrollbar-gutter:stable] rounded-2xl bg-[#bdbdbf] px-2 pb-8 pt-2">
+      <header className="rounded-2xl border-[8px] border-[#4e4e50] bg-[#7a7a7d] px-4 py-7 text-center">
+        <h1 className="m-0 text-[clamp(2rem,3vw,2.6rem)] font-medium tracking-[0.02em] text-[#f4f4f4]">
+          Moneybox
+        </h1>
       </header>
-
-      {catalog.categories.map((category) => (
-        <CategorySection key={category.id} category={category} />
-      ))}
+      <CatalogExplorer categories={catalog.categories} />
     </main>
   );
 }
-
