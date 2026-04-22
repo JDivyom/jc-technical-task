@@ -1,0 +1,87 @@
+{
+  "lastUpdated": "2026-04-22",
+  "categories": [
+    {
+      "id": "savings",
+      "title": "Savings",
+      "description": "Cash products designed for short and medium-term goals.",
+      "products": [
+        {
+          "id": "simple-saver",
+          "name": "Simple Saver",
+          "description": "Easy-access savings for day-to-day flexibility.",
+          "image": "/assets/simple_saver.svg"
+        },
+        {
+          "id": "open-access-cash-isa",
+          "name": "Open Access Cash ISA",
+          "description": "Tax-efficient saving with instant access.",
+          "image": "/assets/open_access_cash_isa.svg"
+        },
+        {
+          "id": "notice-account-32",
+          "name": "32 Day Notice Account",
+          "description": "Higher rates when you can plan withdrawals ahead.",
+          "image": "/assets/32_day_notice.svg"
+        },
+        {
+          "id": "notice-account-95",
+          "name": "95 Day Notice Account",
+          "description": "Longer notice period with potential for stronger returns.",
+          "image": "/assets/95_day_notice.svg"
+        }
+      ]
+    },
+    {
+      "id": "investments",
+      "title": "Investments",
+      "description": "Long-term investing accounts for different life stages.",
+      "products": [
+        {
+          "id": "stocks-shares-isa",
+          "name": "Stocks & Shares ISA",
+          "description": "Invest tax-efficiently for your future goals.",
+          "image": "/assets/stocks_shares_isa.svg"
+        },
+        {
+          "id": "general-investment-account",
+          "name": "General Investment Account",
+          "description": "Flexible investing beyond your ISA allowance.",
+          "image": "/assets/general_investment_account.svg"
+        },
+        {
+          "id": "lifetime-isa",
+          "name": "Lifetime ISA",
+          "description": "Save or invest towards your first home or retirement.",
+          "image": "/assets/lifetime_isa.svg"
+        },
+        {
+          "id": "junior-isa",
+          "name": "Junior ISA",
+          "description": "Long-term investing for a child's future.",
+          "image": "/assets/junior_isa.svg"
+        }
+      ]
+    },
+    {
+      "id": "retirement",
+      "title": "Retirement",
+      "description": "Products to help people build financial confidence later in life.",
+      "products": [
+        {
+          "id": "personal-pension",
+          "name": "Personal Pension",
+          "description": "A pension account designed for long-term retirement planning.",
+          "image": "/assets/personal_pension.svg"
+        },
+        {
+          "id": "cash-isa",
+          "name": "Cash ISA",
+          "description": "A cash savings option with ISA tax benefits.",
+          "image": "/assets/cash_isa.svg"
+        }
+      ]
+    }
+  ]
+}
+
