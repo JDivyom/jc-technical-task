@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { CarouselControls } from "@/components/carousel-controls";
 import type { Category } from "@/types/catalog";
 
 interface CatalogExplorerProps {
@@ -11,17 +12,23 @@ interface CatalogExplorerProps {
 
 export function CatalogExplorer({ categories }: CatalogExplorerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+
   const activeCategory = categories[activeIndex];
   const [expandedProductId, setExpandedProductId] = useState(
     activeCategory?.products[0]?.id ?? ""
   );
 
-  function moveCategory(direction: "previous" | "next") {
-    const nextIndex =
-      direction === "previous"
-        ? (activeIndex - 1 + categories.length) % categories.length
-        : (activeIndex + 1) % categories.length;
+  const leftIndex = useMemo(
+    () => (activeIndex - 1 + categories.length) % categories.length,
+    [activeIndex, categories.length]
+  );
+  const rightIndex = useMemo(
+    () => (activeIndex + 1) % categories.length,
+    [activeIndex, categories.length]
+  );
 
+  function moveCategory(direction: "previous" | "next") {
+    const nextIndex = direction === "previous" ? leftIndex : rightIndex;
     setActiveIndex(nextIndex);
     setExpandedProductId(categories[nextIndex]?.products[0]?.id ?? "");
   }
@@ -31,36 +38,31 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-3 py-6 md:px-6" aria-label="Explore accounts">
-      <div className="mx-auto mb-5 flex w-full max-w-xl items-center justify-between gap-3">
-        <button
-          type="button"
-          className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#15314f] bg-[#345f87] text-2xl font-bold text-white transition hover:bg-[#2b5378] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e72d8]"
-          aria-label="Previous category"
-          onClick={() => moveCategory("previous")}
-        >
-          &lt;
-        </button>
-        <h2 className="m-0 text-center text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold text-[#15314f]">
-          Explore Accounts
-        </h2>
-        <button
-          type="button"
-          className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#15314f] bg-[#345f87] text-2xl font-bold text-white transition hover:bg-[#2b5378] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e72d8]"
-          aria-label="Next category"
-          onClick={() => moveCategory("next")}
-        >
-          &gt;
-        </button>
-      </div>
+    <section className="w-full px-2 py-6 md:px-4" aria-label="Explore accounts">
+      <CarouselControls
+        heading="Explore Accounts"
+        previousAriaLabel="Previous category"
+        nextAriaLabel="Next category"
+        onPrevious={() => moveCategory("previous")}
+        onNext={() => moveCategory("next")}
+      />
 
-      <div className="mx-auto max-w-xl">
-        <article
-          key={activeCategory.id}
-          className="min-h-[560px] rounded-2xl border-2 border-[#2a4d71] bg-[#d9e6f3] p-3 md:p-4"
-          aria-current="true"
-        >
-          <h3 className="w-full rounded-xl border border-[#0f2e4b] bg-[#0f2e4b] px-4 py-4 text-center text-[clamp(1.5rem,2.8vw,2rem)] font-bold text-white">
+      <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.2fr_1fr]">
+        <article className="hidden rounded-xl border-[6px] border-transparent lg:block">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveIndex(leftIndex);
+              setExpandedProductId(categories[leftIndex]?.products[0]?.id ?? "");
+            }}
+            className="w-full rounded-xl border-2 border-[#2a4d71] bg-[#d9e6f3] px-4 py-8 text-center text-3xl font-bold text-[#0f2e4b]"
+          >
+            {categories[leftIndex].title}
+          </button>
+        </article>
+
+        <article className="rounded-xl border-2 border-[#2a4d71] bg-[#d9e6f3] p-3 md:p-4">
+          <h3 className="m-0 rounded-xl border border-[#0f2e4b] bg-[#0f2e4b] px-4 py-4 text-center text-[clamp(1.6rem,2.8vw,2.2rem)] font-bold text-white">
             {activeCategory.title}
           </h3>
 
@@ -76,7 +78,7 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
                 >
                   <button
                     type="button"
-                    className="flex h-14 w-full cursor-pointer items-center justify-between border-0 bg-transparent px-4 py-3 text-left text-[1.05rem] font-semibold text-[#0f2946] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e72d8]"
+                    className="flex h-14 w-full items-center justify-between border-0 bg-transparent px-4 text-left text-[1.2rem] font-semibold text-[#0f2946]"
                     aria-expanded={expanded}
                     onClick={() =>
                       setExpandedProductId((current) => (current === product.id ? "" : product.id))
@@ -87,9 +89,9 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
                   </button>
 
                   {expanded && (
-                    <div className="grid grid-cols-[74px_1fr] items-center gap-3 border-t border-[#c7d4e3] bg-[#fbfcfe] p-3">
-                      <div className="flex h-[74px] w-[74px] items-center justify-center overflow-hidden rounded-md border border-[#b2c3d7] bg-white">
-                        <Image src={product.image} alt={product.name} width={60} height={60} />
+                    <div className="grid grid-cols-[84px_1fr] items-center gap-3 border-t border-[#c7d4e3] bg-[#fbfcfe] p-3">
+                      <div className="flex h-[74px] w-[74px] items-center justify-center rounded-md border border-[#b2c3d7] bg-white">
+                        <Image src={product.image} alt={product.name} width={58} height={58} />
                       </div>
                       <p className="m-0 text-[1.02rem] leading-7 text-[#1f3c5f]">
                         {product.description}
@@ -100,6 +102,19 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
               );
             })}
           </div>
+        </article>
+
+        <article className="hidden rounded-xl border-[6px] border-transparent lg:block">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveIndex(rightIndex);
+              setExpandedProductId(categories[rightIndex]?.products[0]?.id ?? "");
+            }}
+            className="w-full rounded-xl border-2 border-[#2a4d71] bg-[#d9e6f3] px-4 py-8 text-center text-3xl font-bold text-[#0f2e4b]"
+          >
+            {categories[rightIndex].title}
+          </button>
         </article>
       </div>
 

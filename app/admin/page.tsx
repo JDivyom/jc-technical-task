@@ -8,7 +8,7 @@ export default async function AdminPage() {
   const catalog = await getCatalog();
 
   return (
-    <main className="mx-auto my-3 h-[calc(100vh-1.5rem)] w-[min(1200px,95vw)] overflow-y-auto space-y-4 rounded-xl border border-[#c9d6e3] bg-[#f8f5ee] p-4">
+    <main className="mx-auto my-3 h-[calc(100vh-1.5rem)] w-[calc(100vw-1.5rem)] overflow-y-auto space-y-4 rounded-xl border border-[#c9d6e3] bg-[#f8f5ee] p-4">
       <header className="rounded-lg bg-[#0f2e4b] p-4 text-white">
         <h1 className="m-0 text-3xl font-bold">Moneybox Admin</h1>
         <p className="mb-0 mt-1 text-sm text-[#d6e5f3]">

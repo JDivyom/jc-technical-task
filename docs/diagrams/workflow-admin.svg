@@ -1,0 +1,42 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <style>
+    .title{font:700 28px sans-serif;fill:#15314f}
+    .node{fill:#f8fbff;stroke:#2f5f8f;stroke-width:2;rx:12;ry:12}
+    .decision{fill:#fff6e8;stroke:#b8791f;stroke-width:2}
+    .warn{fill:#fff0f0;stroke:#c13d3d;stroke-width:2;rx:12;ry:12}
+    .txt{font:15px sans-serif;fill:#15314f}
+    .arrow{stroke:#2f5f8f;stroke-width:2.4;fill:none;marker-end:url(#m)}
+  </style>
+  <defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5f8f"/></marker></defs>
+  <text x="30" y="42" class="title">Workflow Diagram (Admin)</text>
+
+  <rect class="node" x="40" y="100" width="220" height="56"/><text class="txt" x="98" y="134">Open /admin</text>
+  <rect class="node" x="330" y="100" width="340" height="56"/><text class="txt" x="385" y="134">Add/Edit/Delete Category/Product</text>
+  <polygon class="decision" points="830,92 980,128 830,164 680,128"/><text class="txt" x="744" y="133">Leave ID field?</text>
+  <rect class="node" x="1040" y="100" width="210" height="56"/><text class="txt" x="1068" y="134">Duplicate check</text>
+
+  <rect class="warn" x="1000" y="210" width="250" height="82"/>
+  <text class="txt" x="1022" y="244">Duplicate: red border</text><text class="txt" x="1022" y="266">error + focus return</text>
+
+  <rect class="node" x="560" y="250" width="200" height="56"/><text class="txt" x="598" y="284">Continue editing</text>
+  <polygon class="decision" points="560,360 740,400 560,440 380,400"/><text class="txt" x="448" y="405">Save All Changes?</text>
+
+  <rect class="node" x="250" y="510" width="290" height="56"/><text class="txt" x="282" y="544">Run save-time validation</text>
+  <rect class="warn" x="60" y="620" width="290" height="64"/><text class="txt" x="95" y="658">Invalid: show errors and keep draft</text>
+
+  <rect class="node" x="600" y="510" width="220" height="56"/><text class="txt" x="647" y="544">PUT /api/catalog</text>
+  <rect class="node" x="880" y="510" width="220" height="56"/><text class="txt" x="934" y="544">Write JSON</text>
+  <rect class="node" x="1140" y="510" width="120" height="56"/><text class="txt" x="1170" y="544">Success</text>
+
+  <path class="arrow" d="M260,128 C290,128 300,128 330,128"/>
+  <path class="arrow" d="M670,128 C700,128 650,128 680,128"/>
+  <path class="arrow" d="M980,128 C1010,128 1010,128 1040,128"/>
+  <path class="arrow" d="M1145,156 C1145,180 1145,190 1145,210"/>
+  <path class="arrow" d="M1000,250 C930,250 820,278 760,278"/>
+  <path class="arrow" d="M660,306 C640,330 620,345 560,360"/>
+  <path class="arrow" d="M470,438 C430,470 390,488 360,510"/>
+  <path class="arrow" d="M360,566 C320,590 280,608 240,620"/>
+  <path class="arrow" d="M650,438 C690,470 700,488 710,510"/>
+  <path class="arrow" d="M820,538 C850,538 850,538 880,538"/>
+  <path class="arrow" d="M1100,538 C1120,538 1120,538 1140,538"/>
+</svg>

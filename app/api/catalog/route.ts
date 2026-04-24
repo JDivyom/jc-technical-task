@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCatalog, saveCatalog } from "@/lib/catalog";
+import { validateCatalog } from "@/lib/catalog-validation";
 import type { Catalog } from "@/types/catalog";
 
 export const runtime = "nodejs";
@@ -56,6 +57,14 @@ export async function PUT(request: Request) {
       ...payload,
       lastUpdated: new Date().toISOString().slice(0, 10)
     };
+
+    const validation = validateCatalog(catalogToSave);
+    if (!validation.isValid) {
+      return NextResponse.json(
+        { message: "Validation failed.", errors: validation.errors },
+        { status: 400 }
+      );
+    }
 
     await saveCatalog(catalogToSave);
 

@@ -1,0 +1,46 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="760" viewBox="0 0 1320 760">
+  <style>
+    .title{font:700 28px sans-serif;fill:#15314f}
+    .group{fill:#f3f8ff;stroke:#2f5f8f;stroke-width:2;rx:12;ry:12}
+    .node{fill:#ffffff;stroke:#2f5f8f;stroke-width:2;rx:10;ry:10}
+    .txt{font:15px sans-serif;fill:#15314f}
+    .arrow{stroke:#2f5f8f;stroke-width:2.4;fill:none;marker-end:url(#m)}
+  </style>
+  <defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5f8f"/></marker></defs>
+  <text x="30" y="42" class="title">Engineering Diagram</text>
+
+  <rect class="group" x="40" y="90" width="390" height="320"/>
+  <text class="txt" x="60" y="120">Admin UI State</text>
+  <rect class="node" x="70" y="145" width="330" height="46"/><text class="txt" x="205" y="174">catalog</text>
+  <rect class="node" x="70" y="201" width="330" height="46"/><text class="txt" x="175" y="230">categoryIdDrafts</text>
+  <rect class="node" x="70" y="257" width="330" height="46"/><text class="txt" x="180" y="286">productIdDrafts</text>
+  <rect class="node" x="70" y="313" width="330" height="46"/><text class="txt" x="188" y="342">fieldErrors</text>
+
+  <rect class="group" x="490" y="90" width="360" height="320"/>
+  <text class="txt" x="510" y="120">Field-level (on blur)</text>
+  <rect class="node" x="520" y="150" width="300" height="48"/><text class="txt" x="610" y="180">commitCategoryId()</text>
+  <rect class="node" x="520" y="212" width="300" height="48"/><text class="txt" x="620" y="242">commitProductId()</text>
+  <rect class="node" x="520" y="274" width="300" height="48"/><text class="txt" x="590" y="304">duplicate checks</text>
+
+  <rect class="group" x="910" y="90" width="370" height="440"/>
+  <text class="txt" x="930" y="120">Save-level (on Save All Changes)</text>
+  <rect class="node" x="940" y="150" width="310" height="48"/><text class="txt" x="1008" y="180">applyIdDraftsToCatalog()</text>
+  <rect class="node" x="940" y="212" width="310" height="48"/><text class="txt" x="1000" y="242">validateIdDuplicatesNow()</text>
+  <rect class="node" x="940" y="274" width="310" height="48"/><text class="txt" x="1040" y="304">validateCatalog()</text>
+  <rect class="node" x="940" y="336" width="310" height="48"/><text class="txt" x="1048" y="366">PUT /api/catalog</text>
+  <rect class="node" x="940" y="398" width="310" height="48"/><text class="txt" x="1015" y="428">status + summary</text>
+
+  <path class="arrow" d="M400,168 C450,168 470,174 520,174"/>
+  <path class="arrow" d="M400,224 C450,224 470,174 520,174"/>
+  <path class="arrow" d="M400,280 C450,280 470,236 520,236"/>
+  <path class="arrow" d="M670,322 C680,340 690,350 700,355"/>
+
+  <path class="arrow" d="M820,174 C870,174 890,174 940,174"/>
+  <path class="arrow" d="M820,236 C870,236 890,236 940,236"/>
+  <path class="arrow" d="M820,298 C870,298 890,298 940,236"/>
+
+  <path class="arrow" d="M1095,198 C1095,205 1095,205 1095,212"/>
+  <path class="arrow" d="M1095,260 C1095,267 1095,267 1095,274"/>
+  <path class="arrow" d="M1095,322 C1095,329 1095,329 1095,336"/>
+  <path class="arrow" d="M1095,384 C1095,391 1095,391 1095,398"/>
+</svg>
