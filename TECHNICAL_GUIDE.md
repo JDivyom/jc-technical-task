@@ -35,6 +35,16 @@ This document captures what was requested, what was delivered, and how the curre
 6. Validation timing split:
    - Duplicate ID checks at defocus for ID fields.
    - Remaining validation enforced on save.
+7. Form UX improvements:
+   - Required/optional helper hints near inputs.
+   - Better inline guidance for ID naming and product naming.
+8. Product image upload in admin:
+   - Upload image file from local machine (stored as data URL).
+   - Keep manual image path option for existing assets.
+   - Inline preview + clear image action.
+9. API contract validation upgraded with Zod schema in `app/api/catalog/route.ts`.
+10. E2E test coverage added with Playwright.
+11. CI pipeline added for lint, unit tests, build, and E2E tests.
 
 ## 2) Architecture Diagram
 
@@ -89,14 +99,21 @@ This document captures what was requested, what was delivered, and how the curre
 - `lib/catalog.ts`
 - `lib/catalog-validation.ts`
 - `types/catalog.ts`
+- `playwright.config.ts`
+- `tests/e2e/catalog-admin.spec.ts`
+- `.github/workflows/ci.yml`
 
 ## 8) Developer Notes
 
 1. Keep duplicate ID checks in field blur handlers for ID inputs.
 2. Keep global validation in save path.
 3. Keep `Save All Changes` semantics global to full catalog.
-4. If adding fields:
+4. Keep API payload shape validation in Zod schema and business validation in `validateCatalog`.
+5. Keep image input flexible: upload (data URL) and path entry should both work.
+6. Keep CI green for merge readiness: lint + unit + build + e2e.
+7. If adding fields:
    - update `types/catalog.ts`
    - update `lib/catalog-validation.ts`
+   - update Zod schema in `app/api/catalog/route.ts`
    - update admin UI
-   - update tests.
+   - update unit/e2e tests.
