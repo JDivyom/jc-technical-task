@@ -78,4 +78,14 @@ describe("validateCatalog", () => {
     expect(result.isValid).toBe(false);
     expect(result.errors.join(" ")).toContain("180");
   });
+
+  it("allows empty optional fields like descriptions and image paths", () => {
+    const catalog = baseCatalog();
+    catalog.categories[0].description = "";
+    catalog.categories[0].products[0].description = "";
+    catalog.categories[0].products[0].image = "";
+
+    const result = validateCatalog(catalog);
+    expect(result.isValid).toBe(true);
+  });
 });

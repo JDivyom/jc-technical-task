@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { CarouselControls } from "@/components/carousel-controls";
 import type { Category } from "@/types/catalog";
 
 interface CatalogExplorerProps {
@@ -38,27 +39,13 @@ export function CatalogExplorer({ categories }: CatalogExplorerProps) {
 
   return (
     <section className="w-full px-2 py-6 md:px-4" aria-label="Explore accounts">
-      <div className="mx-auto mb-8 flex w-full max-w-xl items-center justify-between">
-        <button
-          type="button"
-          className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#15314f] bg-[#345f87] text-2xl font-bold text-white transition hover:bg-[#2b5378]"
-          aria-label="Previous category"
-          onClick={() => moveCategory("previous")}
-        >
-          &lt;
-        </button>
-        <h2 className="m-0 text-center text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold text-[#15314f]">
-          Explore Accounts
-        </h2>
-        <button
-          type="button"
-          className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#15314f] bg-[#345f87] text-2xl font-bold text-white transition hover:bg-[#2b5378]"
-          aria-label="Next category"
-          onClick={() => moveCategory("next")}
-        >
-          &gt;
-        </button>
-      </div>
+      <CarouselControls
+        heading="Explore Accounts"
+        previousAriaLabel="Previous category"
+        nextAriaLabel="Next category"
+        onPrevious={() => moveCategory("previous")}
+        onNext={() => moveCategory("next")}
+      />
 
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_1.2fr_1fr]">
         <article className="hidden rounded-xl border-[6px] border-transparent lg:block">

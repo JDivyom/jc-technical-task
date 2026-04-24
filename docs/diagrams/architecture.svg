@@ -1,0 +1,44 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700">
+  <style>
+    .title{font:700 28px sans-serif;fill:#15314f}
+    .node{fill:#f8fbff;stroke:#2f5f8f;stroke-width:2;rx:12;ry:12}
+    .txt{font:16px sans-serif;fill:#15314f}
+    .arrow{stroke:#2f5f8f;stroke-width:2.4;fill:none;marker-end:url(#m)}
+  </style>
+  <defs>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5f8f"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="42" class="title">Architecture Diagram</text>
+
+  <rect class="node" x="40" y="100" width="220" height="58"/><text class="txt" x="85" y="136">User Browser</text>
+  <rect class="node" x="340" y="100" width="250" height="58"/><text class="txt" x="380" y="136">Next.js App Router</text>
+
+  <rect class="node" x="700" y="50" width="280" height="58"/><text class="txt" x="735" y="86">/ (Product Catalog Page)</text>
+  <rect class="node" x="700" y="130" width="320" height="58"/><text class="txt" x="733" y="166">/admin (Admin Catalog Editor)</text>
+  <rect class="node" x="700" y="210" width="260" height="58"/><text class="txt" x="742" y="246">/api/catalog (GET/PUT)</text>
+
+  <rect class="node" x="1040" y="50" width="220" height="58"/><text class="txt" x="1080" y="86">lib/catalog.ts</text>
+  <rect class="node" x="1040" y="130" width="220" height="58"/><text class="txt" x="1053" y="166">admin-catalog-editor.tsx</text>
+  <rect class="node" x="1040" y="210" width="220" height="58"/><text class="txt" x="1062" y="246">lib/catalog-validation.ts</text>
+
+  <rect class="node" x="1040" y="320" width="220" height="58"/><text class="txt" x="1068" y="356">data/catalog.json</text>
+  <rect class="node" x="700" y="320" width="250" height="58"/><text class="txt" x="770" y="356">Vitest tests</text>
+  <rect class="node" x="700" y="400" width="250" height="58"/><text class="txt" x="742" y="436">Component tests</text>
+
+  <path class="arrow" d="M260,129 C290,129 310,129 340,129"/>
+
+  <path class="arrow" d="M590,129 C640,129 650,79 700,79"/>
+  <path class="arrow" d="M590,129 C640,129 650,159 700,159"/>
+  <path class="arrow" d="M590,129 C640,129 650,239 700,239"/>
+
+  <path class="arrow" d="M980,79 C1010,79 1010,79 1040,79"/>
+  <path class="arrow" d="M1020,159 C1030,159 1030,159 1040,159"/>
+  <path class="arrow" d="M1020,159 C1060,159 1000,239 1040,239"/>
+  <path class="arrow" d="M960,239 C1000,239 1000,349 1040,349"/>
+
+  <path class="arrow" d="M950,349 C980,349 1010,349 1040,349"/>
+  <path class="arrow" d="M950,429 C980,429 980,349 1040,349"/>
+</svg>
