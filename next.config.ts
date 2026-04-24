@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true
   },
-  devIndicators: false
+  devIndicators: false,
+  allowedDevOrigins: ["localhost"]
 };
 
 export default nextConfig;
