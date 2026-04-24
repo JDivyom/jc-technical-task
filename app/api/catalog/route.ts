@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { getCatalog, saveCatalog } from "@/lib/catalog";
 import { validateCatalog } from "@/lib/catalog-validation";
 import type { Catalog } from "@/types/catalog";
@@ -15,46 +16,41 @@ export async function GET() {
   });
 }
 
-function isValidCatalog(input: unknown): input is Catalog {
-  if (!input || typeof input !== "object") {
-    return false;
-  }
+const productSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  image: z.string()
+});
 
-  const catalog = input as Catalog;
-  if (!Array.isArray(catalog.categories) || typeof catalog.lastUpdated !== "string") {
-    return false;
-  }
+const categorySchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  products: z.array(productSchema)
+});
 
-  return catalog.categories.every((category) => {
-    if (
-      typeof category.id !== "string" ||
-      typeof category.title !== "string" ||
-      typeof category.description !== "string" ||
-      !Array.isArray(category.products)
-    ) {
-      return false;
-    }
-
-    return category.products.every(
-      (product) =>
-        typeof product.id === "string" &&
-        typeof product.name === "string" &&
-        typeof product.description === "string" &&
-        typeof product.image === "string"
-    );
-  });
-}
+const catalogSchema = z.object({
+  lastUpdated: z.string(),
+  categories: z.array(categorySchema)
+});
 
 export async function PUT(request: Request) {
   try {
     const payload = (await request.json()) as unknown;
-
-    if (!isValidCatalog(payload)) {
-      return NextResponse.json({ message: "Invalid catalog payload." }, { status: 400 });
+    const parsed = catalogSchema.safeParse(payload);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          message: "Invalid catalog payload.",
+          errors: parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+        },
+        { status: 400 }
+      );
     }
 
     const catalogToSave: Catalog = {
-      ...payload,
+      ...parsed.data,
       lastUpdated: new Date().toISOString().slice(0, 10)
     };
 

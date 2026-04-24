@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CarouselControls } from "@/components/carousel-controls";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -149,6 +150,21 @@ function IconTrash() {
         fill="none"
         stroke="currentColor"
         strokeWidth="1.4"
+      />
+    </svg>
+  );
+}
+
+function IconUpload() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+      <path
+        d="M10 13V4m0 0L6.8 7.2M10 4l3.2 3.2M4.5 13.5v1.3c0 .9.7 1.7 1.7 1.7h7.6c.9 0 1.7-.7 1.7-1.7v-1.3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
@@ -620,6 +636,30 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
     });
   }
 
+  function uploadProductImage(categoryIndex: number, productIndex: number, file: File) {
+    const maxSizeBytes = 1024 * 1024 * 2;
+    if (file.size > maxSizeBytes) {
+      setStatusMessage("Image is too large. Please upload a file up to 2MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      if (!result) {
+        setStatusMessage("Could not read the selected image.");
+        return;
+      }
+
+      updateProduct(categoryIndex, productIndex, "image", result);
+      setStatusMessage("Image uploaded for this product. Save all changes to persist.");
+    };
+    reader.onerror = () => {
+      setStatusMessage("Could not upload image. Please try again.");
+    };
+    reader.readAsDataURL(file);
+  }
+
   function addCategory() {
     setCatalog((current) => {
       return {
@@ -905,6 +945,11 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
         </div>
       </div>
 
+      <p className="mb-3 text-xs text-slate-600">
+        Fields marked with <span className="font-bold text-red-600">*</span> are required. Category
+        and Product IDs must be unique and are checked when you leave the ID field.
+      </p>
+
       {hasUnsavedChanges && (
         <div
           className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
@@ -1045,6 +1090,9 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                     {!categoryIdError && saveAttempted && !category.id.trim() && (
                       <span className="text-xs text-red-600">Category ID is required.</span>
                     )}
+                    <span className="text-xs font-normal text-slate-500">
+                      Example: <code>savings</code>
+                    </span>
                   </label>
 
                   <label className="grid gap-1 text-sm font-semibold text-slate-700 md:col-span-2">
@@ -1066,6 +1114,9 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                     {categoryTitleRequiredError && (
                       <span className="text-xs text-red-600">{categoryTitleRequiredError}</span>
                     )}
+                    <span className="text-xs font-normal text-slate-500">
+                      Business-friendly name shown to customers.
+                    </span>
                   </label>
                 </div>
 
@@ -1078,10 +1129,13 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                     onChange={(event) =>
                       updateCategory(categoryIndex, "description", event.target.value)
                     }
-                    className={`rounded-md border border-slate-300 px-3 py-2 ${
-                      !isCategoryEditing ? "bg-slate-100 text-slate-600" : "bg-white"
-                    }`}
-                  />
+                  className={`rounded-md border border-slate-300 px-3 py-2 ${
+                    !isCategoryEditing ? "bg-slate-100 text-slate-600" : "bg-white"
+                  }`}
+                />
+                <span className="text-xs font-normal text-slate-500">
+                  Optional: short explanation for this category.
+                </span>
                 </label>
 
                 <div className="mt-3 grid gap-3">
@@ -1156,6 +1210,9 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                             {!productIdError && saveAttempted && !product.id.trim() && (
                               <span className="text-xs text-red-600">Product ID is required.</span>
                             )}
+                            <span className="text-xs font-normal text-slate-500">
+                              Example: <code>simple-saver</code>
+                            </span>
                           </label>
 
                           <label className="grid min-w-0 gap-1 text-sm font-semibold text-slate-700">
@@ -1184,6 +1241,9 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                             {productNameRequiredError && (
                               <span className="text-xs text-red-600">{productNameRequiredError}</span>
                             )}
+                            <span className="text-xs font-normal text-slate-500">
+                              Customer-facing product name.
+                            </span>
                           </label>
 
                           <label className="grid min-w-0 gap-1 text-sm font-semibold text-slate-700 md:col-span-2 xl:col-span-1">
@@ -1199,6 +1259,57 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                                 !isProductEditing ? "bg-slate-100 text-slate-600" : "bg-white"
                               }`}
                             />
+                            <span className="text-xs font-normal text-slate-500">
+                              Optional: paste asset path or upload image below.
+                            </span>
+                            {isProductEditing && (
+                              <div className="mt-1 flex flex-wrap items-center gap-2">
+                                <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700">
+                                  <IconUpload />
+                                  <span>Upload Image</span>
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    aria-label={`Upload Product Image for ${productName}`}
+                                    onChange={(event) => {
+                                      const file = event.target.files?.[0];
+                                      if (!file) {
+                                        return;
+                                      }
+                                      uploadProductImage(categoryIndex, productIndex, file);
+                                      event.currentTarget.value = "";
+                                    }}
+                                  />
+                                </label>
+                                {product.image && (
+                                  <button
+                                    type="button"
+                                    onClick={() => updateProduct(categoryIndex, productIndex, "image", "")}
+                                    className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-700"
+                                  >
+                                    Clear Image
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                            {product.image && (
+                              <div className="mt-1 inline-flex max-w-full items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1">
+                                <Image
+                                  src={product.image}
+                                  alt={`${productName} preview`}
+                                  width={32}
+                                  height={32}
+                                  unoptimized
+                                  className="h-8 w-8 rounded object-cover"
+                                />
+                                <span className="truncate text-xs font-normal text-slate-600">
+                                  {product.image.startsWith("data:")
+                                    ? "Uploaded image preview"
+                                    : "Using path reference"}
+                                </span>
+                              </div>
+                            )}
                           </label>
 
                           <label className="grid min-w-0 gap-1 text-sm font-semibold text-slate-700 md:col-span-2 xl:col-span-3">
@@ -1230,6 +1341,9 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
                                 ariaLabel={`Product Description for ${productName}.`}
                               />
                             )}
+                            <span className="text-xs font-normal text-slate-500">
+                              Optional: this text appears when the product row is expanded.
+                            </span>
                           </label>
                         </div>
                       </div>

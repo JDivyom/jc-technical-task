@@ -32,7 +32,7 @@ Optional:
 
 - Category Description
 - Product Description
-- Product Image Path
+- Product Image Path or Upload Image
 
 ## 4) ID Rules (Important)
 
@@ -68,12 +68,21 @@ Tip: Use short, meaningful IDs (for example: `savings`, `simple-saver`).
 3. Add optional description/image.
 4. Click `Save All Changes`.
 
-## 9) Quick Troubleshooting
+## 9) Upload Product Image
+
+1. Open product in edit mode.
+2. Use `Upload Image` to pick a local image file.
+3. You can also paste a `Product Image Path` if you prefer asset paths.
+4. Use `Clear Image` if you want to remove current image before saving.
+
+## 10) Quick Troubleshooting
 
 1. Red border on ID:
    - check for duplicate ID in another category/product.
 2. Save fails:
    - check required fields with `*`.
-3. Old screen behavior after updates:
+3. Image upload fails:
+   - check file size and try a smaller image.
+4. Old screen behavior after updates:
    - refresh the browser once.
 
