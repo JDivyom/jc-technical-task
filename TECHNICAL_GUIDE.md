@@ -45,6 +45,9 @@ This document captures what was requested, what was delivered, and how the curre
 9. API contract validation upgraded with Zod schema in `app/api/catalog/route.ts`.
 10. E2E test coverage added with Playwright.
 11. CI pipeline added for lint, unit tests, build, and E2E tests.
+12. Admin API call migrated from `fetch` to shared Axios client (`lib/api-client.ts`).
+13. Vitest configured to exclude Playwright E2E specs from unit test runs.
+14. `next.config.ts` includes `allowedDevOrigins: [\"localhost\"]` to avoid dev-origin warnings.
 
 ## 2) Architecture Diagram
 
@@ -97,6 +100,7 @@ This document captures what was requested, what was delivered, and how the curre
 - `components/confirm-dialog.tsx`
 - `components/truncated-preview.tsx`
 - `lib/catalog.ts`
+- `lib/api-client.ts`
 - `lib/catalog-validation.ts`
 - `types/catalog.ts`
 - `playwright.config.ts`
@@ -111,7 +115,9 @@ This document captures what was requested, what was delivered, and how the curre
 4. Keep API payload shape validation in Zod schema and business validation in `validateCatalog`.
 5. Keep image input flexible: upload (data URL) and path entry should both work.
 6. Keep CI green for merge readiness: lint + unit + build + e2e.
-7. If adding fields:
+7. Keep API client calls centralized through `lib/api-client.ts` for consistent timeout and error handling.
+8. Ensure Playwright tests run only via `npm run test:e2e` and not via `npm test`.
+9. If adding fields:
    - update `types/catalog.ts`
    - update `lib/catalog-validation.ts`
    - update Zod schema in `app/api/catalog/route.ts`

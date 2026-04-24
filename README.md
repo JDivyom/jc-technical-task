@@ -8,6 +8,9 @@ A Next.js + TypeScript implementation of the technical task: a single page that 
 - React + TypeScript
 - Tailwind CSS
 - Vitest + Testing Library
+- Playwright (E2E)
+- Axios (API client in admin UI)
+- Zod (API payload schema validation)
 
 ## Run Locally
 
@@ -32,6 +35,13 @@ Run unit/component tests:
 
 ```bash
 npm test
+```
+
+Run E2E tests:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ## Business User Updates (No Developer Input)
@@ -59,6 +69,9 @@ Catalog data is available at:
 
 This allows mobile apps or other clients to consume the same product/category content as the web page.
 
+Note:
+- API route uses Zod schema validation for payload shape.
+
 ## Accessibility
 
 - semantic page structure (`main`, `section`, headings)
@@ -71,6 +84,7 @@ This allows mobile apps or other clients to consume the same product/category co
 - `app/page.tsx`: product catalog page
 - `app/admin/page.tsx`: business editor page
 - `app/api/catalog/route.ts`: read/write API endpoint for catalog data
+- `lib/api-client.ts`: shared Axios API client for admin requests
 - `data/catalog.json`: source-of-truth content
 - `components/admin-catalog-editor.tsx`: admin editor UI
 - `components/catalog-explorer.tsx`: wireframe-style explorer UI
@@ -81,3 +95,4 @@ This allows mobile apps or other clients to consume the same product/category co
 
 - Existing task assets are reused from `public/assets`.
 - The provided `Wireframe.png` remains in the repository for reference.
+- Playwright artifacts are ignored via `test-results/` in `.gitignore`.
