@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import axios from "axios";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CarouselControls } from "@/components/carousel-controls";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { TruncatedPreview } from "@/components/truncated-preview";
+import { apiClient } from "@/lib/api-client";
 import { PRODUCT_DESCRIPTION_MAX_LENGTH, validateCatalog } from "@/lib/catalog-validation";
 import type { Catalog } from "@/types/catalog";
 
@@ -890,19 +892,7 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
 
     setIsSaving(true);
     try {
-      const response = await fetch("/api/catalog", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(preparedCatalog)
-      });
-
-      if (!response.ok) {
-        const payload = (await response.json()) as { errors?: string[]; message?: string };
-        const apiError = payload.errors?.[0] ?? payload.message ?? "Save request failed";
-        throw new Error(apiError);
-      }
+      await apiClient.put("/catalog", preparedCatalog);
 
       setStatusMessage("Catalog saved successfully.");
       setHasUnsavedChanges(false);
@@ -910,7 +900,13 @@ export function AdminCatalogEditor({ initialCatalog }: AdminCatalogEditorProps) 
       setFieldErrors({});
       baselineCatalogRef.current = preparedCatalog;
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save changes.";
+      const message = axios.isAxiosError(error)
+        ? ((error.response?.data as { errors?: string[]; message?: string } | undefined)?.errors?.[0] ??
+            (error.response?.data as { message?: string } | undefined)?.message ??
+            error.message)
+        : error instanceof Error
+          ? error.message
+          : "Could not save changes.";
       setStatusMessage(message);
     } finally {
       setIsSaving(false);
